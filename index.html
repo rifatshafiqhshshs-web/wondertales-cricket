@@ -84,5 +84,121 @@ document.querySelectorAll('nav button').forEach(btn=>{
  });
 });
 </script>
+ 
+<section id="live-cricket" style="padding:25px;background:#101c32;color:white;border-radius:14px;margin:20px;">
+  <h2>🏏 WonderTales AI Cricket - Live Scores</h2>
+  <p id="match-status">Loading matches...</p>
+  <div id="matches"></div>
+</section>
+
+<script>
+const API_URL = "https://wondertales-cricket-api.rifatshafiqhshshs.workers.dev/api/matches";
+
+async function loadMatches() {
+  const status = document.getElementById("match-status");
+  const container = document.getElementById("matches");
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("API request failed");
+
+    const result = await response.json();
+    const matches = result.data;
+
+    if (!Array.isArray(matches) || matches.length === 0) {
+      status.textContent = "No current matches available.";
+      container.innerHTML = "";
+      return;
+    }
+
+    status.textContent = "Current Cricket Matches";
+
+    container.innerHTML = matches.map(match => {
+      const teams = Array.isArray(match.teams)
+        ? match.teams.join(" vs ")
+        : "Teams unavailable";
+
+      const scores = Array.isArray(match.score)
+        ? match.score.map(item =>
+            `${item.inning || ""}: ${item.r || 0}/${item.w || 0} (${item.o || 0} overs)`
+          ).join("<br>")
+        : "Score not available";
+
+      return `
+        <article style="background:#1b2c49;padding:15px;margin:12px 0;border-radius:10px;">
+          <h3>${teams}</h3>
+          <p>${scores}</p>
+          <p>${match.status || "Status unavailable"}</p>
+        </article>
+      `;
+    }).join("");
+
+  } catch (error) {
+    status.textContent = "Unable to load matches. Please try again later.";
+    container.innerHTML = "";
+  }
+}
+
+loadMatches();
+setInterval(loadMatches, 900000);
+</script>
+<section id="live-cricket" style="padding:25px;background:#101c32;color:white;border-radius:14px;margin:20px;">
+  <h2>🏏 WonderTales AI Cricket – Live Scores</h2>
+  <p id="match-status">Loading matches...</p>
+  <div id="matches"></div>
+</section>
+
+<script>
+const API_URL =
+  "https://wondertales-cricket-api.rifatshafiqhshshs.workers.dev/api/matches";
+
+async function loadMatches() {
+  const status = document.getElementById("match-status");
+  const container = document.getElementById("matches");
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("API request failed");
+
+    const result = await response.json();
+    const matches = result.data;
+
+    if (!Array.isArray(matches) || matches.length === 0) {
+      status.textContent = "No current matches available.";
+      container.innerHTML = "";
+      return;
+    }
+
+    status.textContent = "Cricket matches";
+
+    container.innerHTML = matches.map(match => {
+      const teams = Array.isArray(match.teams)
+        ? match.teams.join(" vs ")
+        : "Teams unavailable";
+
+      const scores = Array.isArray(match.score)
+        ? match.score.map(item =>
+            `${item.inning || ""}: ${item.r || 0}/${item.w || 0} (${item.o || 0} overs)`
+          ).join("<br>")
+        : "Score not available";
+
+      return `
+        <article style="background:#1b2c49;padding:15px;margin:12px 0;border-radius:10px;">
+          <h3>${teams}</h3>
+          <p>${scores}</p>
+          <p>${match.status || "Status unavailable"}</p>
+        </article>
+      `;
+    }).join("");
+
+  } catch (error) {
+    status.textContent = "Unable to load matches. Please try again later.";
+    container.innerHTML = "";
+  }
+}
+
+loadMatches();
+setInterval(loadMatches, 900000);
+</script>
 </body>
 </html>
