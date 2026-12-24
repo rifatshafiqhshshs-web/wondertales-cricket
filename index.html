@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>WonderTales AI Cricket</title>
+<style>
+:root{--bg:#07152f;--panel:#10264a;--line:#28466f;--gold:#f5c451;--muted:#b9c8df;--blue:#1677ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#061329,#102c54);color:#f7f9ff;font:16px Arial,sans-serif}
+header{background:#06122a;border-bottom:3px solid var(--gold);padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:clamp(22px,4vw,32px);font-weight:800}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);background:#0c2041;color:white;padding:10px 13px;border-radius:10px;font-weight:700;cursor:pointer}button.active,button:hover{background:var(--blue);border-color:var(--blue)}
+main{width:min(1050px,94%);margin:22px auto}.hero,.panel,.match{background:rgba(15,37,72,.96);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.hero{text-align:center;background:linear-gradient(120deg,#0b3471,#10264a)}.hero h1{margin:4px 0 8px;font-size:clamp(25px,5vw,40px)}.hero p,.muted{color:var(--muted)}
+.pill{display:inline-block;color:#ff7777;border:1px solid #a94c59;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:bold}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:220px}
+.score{font-size:clamp(28px,6vw,46px);font-weight:800;color:var(--gold);margin:12px 0}
+.small{font-size:13px;color:var(--muted);line-height:1.5}.status{font-size:13px;color:#ffda7b}
+.tabcontent{display:none}.tabcontent.show{display:block}
+.match h3{margin:0 0 10px}.match strong{font-size:19px}
+ul{padding-left:20px;color:var(--muted);line-height:1.7}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">🏏 WonderTales <span>AI</span></div><div class="tag">CRICKET • LIVE SCORES • FIXTURES • RESULTS</div></div>
+ <nav aria-label="Main navigation">
+  <button class="active" data-tab="live">Live Scores</button>
+  <button data-tab="fixtures">Fixtures</button>
+  <button data-tab="results">Results</button>
+  <button data-tab="about">About</button>
+ </nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="pill">CRICKET CENTRE</div>
+  <h1>Every match. One place.</h1>
+  <p>Follow international cricket, IPL and domestic competitions.</p>
+  <div class="small">Independent fan information project — not affiliated with any cricket board or league.</div>
+ </section>
+
+ <section id="live" class="tabcontent show">
+  <div class="panel">
+   <h2>Live score centre</h2>
+   <div class="status" id="feedStatus">● DEMO / NO LIVE DATA CONNECTED</div>
+   <div class="row">
+    <div class="match">
+     <h3>Live match feed</h3>
+     <div class="muted">Scores will appear here after a licensed cricket data feed is connected.</div>
+     <div class="score">-- / --</div>
+     <strong>Overs: --</strong>
+     <p class="small">Teams: waiting for data provider</p>
+    </div>
+    <div class="match">
+     <h3>What this page will show</h3>
+     <ul><li>Team scores and wickets</li><li>Overs and innings status</li><li>Fixtures and completed results</li><li>Scorecards and commentary, if included in the data plan</li></ul>
+    </div>
+   </div>
+   <p class="small">This is a working website layout preview, not a live score service yet. The refresh button only reloads this page; it does not fetch real match data.</p>
+   <button onclick="location.reload()">Refresh page</button>
+  </div>
+ </section>
+
+ <section id="fixtures" class="tabcontent">
+  <div class="panel"><h2>Upcoming fixtures</h2><p class="muted">Fixture listings will appear here when a licensed cricket data provider is connected.</p></div>
+ </section>
+ <section id="results" class="tabcontent">
+  <div class="panel"><h2>Recent results</h2><p class="muted">Completed match results will appear here when a licensed cricket data provider is connected.</p></div>
+ </section>
+ <section id="about" class="tabcontent">
+  <div class="panel"><h2>About WonderTales AI Cricket</h2><p>WonderTales AI Cricket is an independent cricket information website concept. Team names, league names and match information belong to their respective owners.</p><p class="small">Live data is not connected in this starter version. Before publishing real scores, choose a data provider whose licence permits public display, check coverage for each competition, and connect its key through a secure backend. Do not place private API keys in this public HTML file.</p></div>
+ </section>
+</main>
+<footer>© WonderTales AI Cricket • Built for cricket fans</footer>
+<script>
+document.querySelectorAll('nav button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tabcontent').forEach(s=>s.classList.remove('show'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('show');
+ });
+});
+</script>
+</body>
+</html>
