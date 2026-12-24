@@ -1,204 +1,335 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152f">
-<title>WonderTales AI Cricket</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WonderTales AI Cricket | Cricket Worldwide</title>
+<meta name="description" content="Follow cricket scores, fixtures, results and match updates from around the world.">
 <style>
-:root{--bg:#07152f;--panel:#10264a;--line:#28466f;--gold:#f5c451;--muted:#b9c8df;--blue:#1677ff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#061329,#102c54);color:#f7f9ff;font:16px Arial,sans-serif}
-header{background:#06122a;border-bottom:3px solid var(--gold);padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:clamp(22px,4vw,32px);font-weight:800}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;margin-top:4px}
-nav{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);background:#0c2041;color:white;padding:10px 13px;border-radius:10px;font-weight:700;cursor:pointer}button.active,button:hover{background:var(--blue);border-color:var(--blue)}
-main{width:min(1050px,94%);margin:22px auto}.hero,.panel,.match{background:rgba(15,37,72,.96);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-.hero{text-align:center;background:linear-gradient(120deg,#0b3471,#10264a)}.hero h1{margin:4px 0 8px;font-size:clamp(25px,5vw,40px)}.hero p,.muted{color:var(--muted)}
-.pill{display:inline-block;color:#ff7777;border:1px solid #a94c59;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:bold}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:220px}
-.score{font-size:clamp(28px,6vw,46px);font-weight:800;color:var(--gold);margin:12px 0}
-.small{font-size:13px;color:var(--muted);line-height:1.5}.status{font-size:13px;color:#ffda7b}
-.tabcontent{display:none}.tabcontent.show{display:block}
-.match h3{margin:0 0 10px}.match strong{font-size:19px}
-ul{padding-left:20px;color:var(--muted);line-height:1.7}
-footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+:root {
+  --bg:#071426;
+  --panel:#10223b;
+  --panel2:#172d49;
+  --blue:#28b8ff;
+  --text:#f4f8ff;
+  --muted:#a8bad0;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:#0b1b30;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:1px solid #203a59;
+}
+.logo {font-size:22px;font-weight:bold}
+.logo span {color:var(--blue)}
+nav {display:flex;gap:17px;flex-wrap:wrap}
+nav a,.footer-links a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover,.footer-links a:hover {color:var(--blue)}
+.hero {
+  padding:65px 6%;
+  background:linear-gradient(120deg,#102c4c,#071426);
+}
+.hero h1 {font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero h1 span {color:var(--blue)}
+.hero p {color:var(--muted);max-width:600px;line-height:1.7}
+.tag {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.container {max-width:1150px;margin:auto;padding:30px 5%}
+.section-title {font-size:25px;margin-bottom:8px}
+.sub {color:var(--muted);font-size:14px}
+.toolbar {display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+input {
+  flex:1;
+  min-width:180px;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #29415e;
+  background:#10223b;
+  color:white;
+  font-size:15px;
+}
+button {
+  background:var(--blue);
+  color:#061426;
+  border:0;
+  padding:13px 18px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#match-status {color:var(--muted);margin:18px 0}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:17px;
+}
+.match {
+  background:var(--panel);
+  border:1px solid #203b59;
+  border-radius:14px;
+  padding:20px;
+  overflow-wrap:anywhere;
+}
+.match h3 {font-size:18px;margin:12px 0}
+.match p {color:var(--muted);line-height:1.6;font-size:14px}
+.score {
+  background:var(--panel2);
+  padding:12px;
+  border-radius:8px;
+  margin:9px 0;
+  font-size:14px;
+}
+.status {
+  color:#54dca2;
+  font-size:12px;
+  font-weight:bold;
+}
+.info {
+  background:#10223b;
+  border-top:1px solid #203b59;
+  padding:28px 6%;
+  margin-top:25px;
+}
+.info h2 {color:var(--blue)}
+.info p {color:var(--muted);line-height:1.8}
+.info a {color:var(--blue)}
+footer {
+  background:#050e1b;
+  padding:30px 6%;
+  text-align:center;
+  color:var(--muted);
+}
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:20px 0;
+}
+.small {font-size:12px;color:var(--muted)}
+@media(max-width:600px) {
+  header {align-items:flex-start}
+  nav {gap:12px}
+  .hero {padding:45px 6%}
+}
 </style>
 </head>
 <body>
+
 <header>
- <div><div class="brand">🏏 WonderTales <span>AI</span></div><div class="tag">CRICKET • LIVE SCORES • FIXTURES • RESULTS</div></div>
- <nav aria-label="Main navigation">
-  <button class="active" data-tab="live">Live Scores</button>
-  <button data-tab="fixtures">Fixtures</button>
-  <button data-tab="results">Results</button>
-  <button data-tab="about">About</button>
- </nav>
+  <div class="logo">🏏 WonderTales <span>AI Cricket</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#matches">Matches</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
+
+<section class="hero" id="home">
+  <div class="tag">YOUR CRICKET DESTINATION</div>
+  <h1>Cricket Around <span>The World</span></h1>
+  <p>Follow cricket matches, team scores, overs, wickets and match updates with WonderTales AI Cricket.</p>
+  <a href="#matches"><button>Explore Matches →</button></a>
+</section>
+
 <main>
- <section class="hero">
-  <div class="pill">CRICKET CENTRE</div>
-  <h1>Every match. One place.</h1>
-  <p>Follow international cricket, IPL and domestic competitions.</p>
-  <div class="small">Independent fan information project — not affiliated with any cricket board or league.</div>
- </section>
+<section class="container" id="matches">
+  <div class="tag">CRICKET CENTRE</div>
+  <h2 class="section-title">Current Matches</h2>
+  <p class="sub">Explore match information supplied by our cricket data provider.</p>
 
- <section id="live" class="tabcontent show">
-  <div class="panel">
-   <h2>Live score centre</h2>
-   <div class="status" id="feedStatus">● DEMO / NO LIVE DATA CONNECTED</div>
-   <div class="row">
-    <div class="match">
-     <h3>Live match feed</h3>
-     <div class="muted">Scores will appear here after a licensed cricket data feed is connected.</div>
-     <div class="score">-- / --</div>
-     <strong>Overs: --</strong>
-     <p class="small">Teams: waiting for data provider</p>
-    </div>
-    <div class="match">
-     <h3>What this page will show</h3>
-     <ul><li>Team scores and wickets</li><li>Overs and innings status</li><li>Fixtures and completed results</li><li>Scorecards and commentary, if included in the data plan</li></ul>
-    </div>
-   </div>
-   <p class="small">This is a working website layout preview, not a live score service yet. The refresh button only reloads this page; it does not fetch real match data.</p>
-   <button onclick="location.reload()">Refresh page</button>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search teams or matches..." aria-label="Search matches">
+    <button id="refresh">Refresh Scores</button>
   </div>
- </section>
 
- <section id="fixtures" class="tabcontent">
-  <div class="panel"><h2>Upcoming fixtures</h2><p class="muted">Fixture listings will appear here when a licensed cricket data provider is connected.</p></div>
- </section>
- <section id="results" class="tabcontent">
-  <div class="panel"><h2>Recent results</h2><p class="muted">Completed match results will appear here when a licensed cricket data provider is connected.</p></div>
- </section>
- <section id="about" class="tabcontent">
-  <div class="panel"><h2>About WonderTales AI Cricket</h2><p>WonderTales AI Cricket is an independent cricket information website concept. Team names, league names and match information belong to their respective owners.</p><p class="small">Live data is not connected in this starter version. Before publishing real scores, choose a data provider whose licence permits public display, check coverage for each competition, and connect its key through a secure backend. Do not place private API keys in this public HTML file.</p></div>
- </section>
+  <p id="match-status" role="status">Loading cricket matches...</p>
+  <div class="grid" id="matches-list"></div>
+  <p class="small">Match updates are subject to data provider availability and may be delayed.</p>
+</section>
+
+<section class="info" id="about">
+  <h2>About WonderTales AI Cricket</h2>
+  <p>Welcome to WonderTales AI Cricket, an independent cricket information website. Our aim is to make cricket information easy to explore. Visitors can view available match scores, team information and match updates from around the world.</p>
+</section>
+
+<section class="info" id="privacy">
+  <h2>Privacy Policy</h2>
+  <p>We aim to respect visitor privacy. Our website does not currently provide visitor account registration. Our hosting provider and third-party services may process technical information such as IP addresses and browser data.</p>
+  <p>If advertising, analytics or other tracking services are added, this policy will be updated to explain their use and any required consent choices.</p>
+  <p>For privacy questions, contact us at <a href="mailto:rifatshafiqhshshs@gmail.com">rifatshafiqhshshs@gmail.com</a>.</p>
+</section>
+
+<section class="info" id="terms">
+  <h2>Terms and Conditions</h2>
+  <p>By using this website, visitors agree to use its information responsibly. Scores and match details may be delayed, incomplete or inaccurate.</p>
+  <p>Original website content belongs to WonderTales AI Cricket unless otherwise stated. Third-party trademarks belong to their respective owners.</p>
+  <p>We may update these terms when needed. Questions can be sent to <a href="mailto:rifatshafiqhshshs@gmail.com">our email address</a>.</p>
+</section>
+
+<section class="info" id="disclaimer">
+  <h2>Disclaimer</h2>
+  <p>WonderTales AI Cricket is an independent cricket information website. It is not officially affiliated with the ICC, BCCI, cricket teams or tournament organisers.</p>
+  <p>Match information is provided by third-party services and should be checked against official sources.</p>
+</section>
+
+<section class="info" id="contact">
+  <h2>Contact Us</h2>
+  <p>Thank you for visiting WonderTales AI Cricket.</p>
+  <p>For questions, suggestions, corrections or feedback, contact us:</p>
+  <p>Email:
+    <a href="mailto:rifatshafiqhshshs@gmail.com">
+      <strong>rifatshafiqhshshs@gmail.com</strong>
+    </a>
+  </p>
+</section>
 </main>
-<footer>© WonderTales AI Cricket • Built for cricket fans</footer>
-<script>
-document.querySelectorAll('nav button').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.tabcontent').forEach(s=>s.classList.remove('show'));
-  btn.classList.add('active');
-  document.getElementById(btn.dataset.tab).classList.add('show');
- });
-});
-</script>
- 
-<section id="live-cricket" style="padding:25px;background:#101c32;color:white;border-radius:14px;margin:20px;">
-  <h2>🏏 WonderTales AI Cricket - Live Scores</h2>
-  <p id="match-status">Loading matches...</p>
-  <div id="matches"></div>
-</section>
 
-<script>
-const API_URL = "https://wondertales-cricket-api.rifatshafiqhshshs.workers.dev/api/matches";
-
-async function loadMatches() {
-  const status = document.getElementById("match-status");
-  const container = document.getElementById("matches");
-
-  try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("API request failed");
-
-    const result = await response.json();
-    const matches = result.data;
-
-    if (!Array.isArray(matches) || matches.length === 0) {
-      status.textContent = "No current matches available.";
-      container.innerHTML = "";
-      return;
-    }
-
-    status.textContent = "Current Cricket Matches";
-
-    container.innerHTML = matches.map(match => {
-      const teams = Array.isArray(match.teams)
-        ? match.teams.join(" vs ")
-        : "Teams unavailable";
-
-      const scores = Array.isArray(match.score)
-        ? match.score.map(item =>
-            `${item.inning || ""}: ${item.r || 0}/${item.w || 0} (${item.o || 0} overs)`
-          ).join("<br>")
-        : "Score not available";
-
-      return `
-        <article style="background:#1b2c49;padding:15px;margin:12px 0;border-radius:10px;">
-          <h3>${teams}</h3>
-          <p>${scores}</p>
-          <p>${match.status || "Status unavailable"}</p>
-        </article>
-      `;
-    }).join("");
-
-  } catch (error) {
-    status.textContent = "Unable to load matches. Please try again later.";
-    container.innerHTML = "";
-  }
-}
-
-loadMatches();
-setInterval(loadMatches, 900000);
-</script>
-<section id="live-cricket" style="padding:25px;background:#101c32;color:white;border-radius:14px;margin:20px;">
-  <h2>🏏 WonderTales AI Cricket – Live Scores</h2>
-  <p id="match-status">Loading matches...</p>
-  <div id="matches"></div>
-</section>
+<footer>
+  <div class="logo">🏏 WonderTales <span>AI Cricket</span></div>
+  <div class="footer-links">
+    <a href="#about">About Us</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms & Conditions</a>
+    <a href="#disclaimer">Disclaimer</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+  <p class="small">© 2026 WonderTales AI Cricket. All rights reserved.</p>
+  <p class="small">Independent cricket information website.</p>
+</footer>
 
 <script>
 const API_URL =
-  "https://wondertales-cricket-api.rifatshafiqhshshs.workers.dev/api/matches";
+"https://wondertales-cricket-api.rifatshafiqhshshs.workers.dev/api/matches";
 
-async function loadMatches() {
-  const status = document.getElementById("match-status");
-  const container = document.getElementById("matches");
+const list = document.getElementById("matches-list");
+const statusText = document.getElementById("match-status");
+const searchBox = document.getElementById("search");
 
-  try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("API request failed");
+let allMatches = [];
 
-    const result = await response.json();
-    const matches = result.data;
+function addText(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text || "";
+  if (className) el.className = className;
+  parent.appendChild(el);
+  return el;
+}
 
-    if (!Array.isArray(matches) || matches.length === 0) {
-      status.textContent = "No current matches available.";
-      container.innerHTML = "";
-      return;
+function renderMatches() {
+  list.replaceChildren();
+
+  const term = searchBox.value.trim().toLowerCase();
+  const filtered = allMatches.filter(match => {
+    const name = Array.isArray(match.teams)
+      ? match.teams.join(" ")
+      : (match.name || "");
+    return name.toLowerCase().includes(term);
+  });
+
+  if (!filtered.length) {
+    addText(list, "p",
+      allMatches.length
+        ? "No matches found for your search."
+        : "No current matches available.");
+    return;
+  }
+
+  filtered.forEach(match => {
+    const card = document.createElement("article");
+    card.className = "match";
+
+    addText(card, "span", "CRICKET MATCH", "tag");
+
+    const teams = Array.isArray(match.teams)
+      ? match.teams.join(" vs ")
+      : (match.name || "Match details");
+
+    addText(card, "h3", teams);
+
+    if (match.matchType) {
+      addText(card, "p", "Format: " + match.matchType);
     }
 
-    status.textContent = "Cricket matches";
+    if (Array.isArray(match.score) && match.score.length) {
+      match.score.forEach(item => {
+        const score = document.createElement("div");
+        score.className = "score";
+        const inning = item.inning || "Innings";
+        const runs = item.r ?? 0;
+        const wickets = item.w ?? 0;
+        const overs = item.o ?? 0;
+        score.textContent =
+          inning + ": " + runs + "/" + wickets +
+          " (" + overs + " overs)";
+        card.appendChild(score);
+      });
+    } else {
+      addText(card, "p", "Score not available yet.");
+    }
 
-    container.innerHTML = matches.map(match => {
-      const teams = Array.isArray(match.teams)
-        ? match.teams.join(" vs ")
-        : "Teams unavailable";
+    addText(card, "p",
+      match.status || "Match status unavailable", "status");
 
-      const scores = Array.isArray(match.score)
-        ? match.score.map(item =>
-            `${item.inning || ""}: ${item.r || 0}/${item.w || 0} (${item.o || 0} overs)`
-          ).join("<br>")
-        : "Score not available";
+    if (match.venue) addText(card, "p", "Venue: " + match.venue);
+    if (match.date) addText(card, "p", "Date: " + match.date);
 
-      return `
-        <article style="background:#1b2c49;padding:15px;margin:12px 0;border-radius:10px;">
-          <h3>${teams}</h3>
-          <p>${scores}</p>
-          <p>${match.status || "Status unavailable"}</p>
-        </article>
-      `;
-    }).join("");
+    list.appendChild(card);
+  });
+}
 
+async function loadMatches() {
+  statusText.textContent = "Loading cricket matches...";
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("Request failed");
+
+    const result = await response.json();
+    if (result.status && result.status !== "success") {
+      throw new Error("Cricket provider returned an error");
+    }
+
+    allMatches = Array.isArray(result.data) ? result.data : [];
+    renderMatches();
+
+    statusText.textContent = allMatches.length
+      ? "Match information loaded successfully."
+      : "No current matches are available.";
   } catch (error) {
-    status.textContent = "Unable to load matches. Please try again later.";
-    container.innerHTML = "";
+    statusText.textContent =
+      "Unable to load matches. Please try again later.";
+    list.replaceChildren();
   }
 }
+
+document.getElementById("refresh").addEventListener("click", loadMatches);
+searchBox.addEventListener("input", renderMatches);
 
 loadMatches();
 setInterval(loadMatches, 900000);
 </script>
+
 </body>
 </html>
